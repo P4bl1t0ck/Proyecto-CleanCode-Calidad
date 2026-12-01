@@ -3,12 +3,10 @@
 
 ## 1. Información del equipo
 
-- Grupo:
+- Grupo: 3 
 - Integrantes:
-  - 
-  - 
-  - 
-  - 
+  - Santiago Conlago 
+  - Pablo Montalvo
 
 ## 2. Objetivo
 
