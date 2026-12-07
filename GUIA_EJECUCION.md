@@ -104,6 +104,28 @@ También se imprimen las facturas y notificaciones correspondientes a los pedido
 
 **Importante:** las pruebas de regresión verifican el comportamiento funcional cubierto por las comprobaciones, no certifican el cumplimiento de SOLID. La calidad del diseño se evalúa mediante revisión del código y justificación técnica.
 
+### 4.1. Escenario adicional: descuento VIP (OCP)
+
+El descuento VIP del 20 % se incorporó como una nueva regla (`VipDiscount`) sin modificar `DiscountCalculator`. Su comprobación está en `test/VipDiscountTest.java`.
+
+Después de compilar la aplicación (sección 2), compila y ejecuta la prueba:
+
+```sh
+javac -cp out -d out -sourcepath src test/VipDiscountTest.java
+java -cp out VipDiscountTest
+```
+
+| Prueba | Comportamiento esperado |
+|---|---|
+| VIP discount | Un pedido VIP de 10000 centavos queda en 8000 centavos |
+| VIP order processed | `OrderService` aplica el descuento VIP y cobra 8000 centavos con pago inmediato |
+
+Al finalizar correctamente, aparece:
+
+```text
+Passed: 2
+```
+
 ## 5. Configuración inicial de Git y GitHub
 
 Realiza esta configuración una sola vez, cuando el docente haya conformado los equipos y antes de comenzar SRP. El código original debe estar sin refactorizaciones y las ocho pruebas iniciales deben ser exitosas. Cada equipo utilizará un único repositorio durante las tres sesiones.

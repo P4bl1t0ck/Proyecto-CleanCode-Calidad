@@ -1,7 +1,7 @@
 public class OrderService {
     private final MemoryOrderRepository repository = new MemoryOrderRepository();
     private final DiscountCalculator discounts =
-            new DiscountCalculator(new RegularDiscount(), new PremiumDiscount());
+            new DiscountCalculator(new RegularDiscount(), new PremiumDiscount(), new VipDiscount());
     private final InvoiceGenerator invoices = new InvoiceGenerator();
     private final OrderNotifier notifier = new OrderNotifier();
 
