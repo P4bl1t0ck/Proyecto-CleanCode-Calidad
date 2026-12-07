@@ -126,6 +126,29 @@ Al finalizar correctamente, aparece:
 Passed: 2
 ```
 
+### 4.2. Escenario adicional: contrato de pago (LSP)
+
+Las dos modalidades de pago cumplen el mismo contrato de `Payment` y `OrderService` las trata igual, sin preguntar por el tipo concreto. Su comprobación está en `test/PaymentContractTest.java` (pedidos sin descuento de 10000 centavos).
+
+Después de compilar la aplicación (sección 2), compila y ejecuta la prueba:
+
+```sh
+javac -cp out -d out -sourcepath src test/PaymentContractTest.java
+java -cp out PaymentContractTest
+```
+
+| Prueba | Comportamiento esperado |
+|---|---|
+| Credit card | Cobro inmediato de 10000 centavos; el pedido se guarda y genera factura y notificación |
+| Deferred | Cobro inmediato de 0 centavos; el pedido se guarda y genera factura y notificación |
+| Contract rejects collecting more than the amount | Un pago que intenta cobrar más que el monto es rechazado por el contrato |
+
+Al finalizar correctamente, aparece:
+
+```text
+Passed: 9
+```
+
 ## 5. Configuración inicial de Git y GitHub
 
 Realiza esta configuración una sola vez, cuando el docente haya conformado los equipos y antes de comenzar SRP. El código original debe estar sin refactorizaciones y las ocho pruebas iniciales deben ser exitosas. Cada equipo utilizará un único repositorio durante las tres sesiones.

@@ -1,3 +1,4 @@
 public class CreditCardPayment extends Payment {
-    public long pay(long amountCents) { return amountCents; }
+    // Immediate payment: the full amount is collected now.
+    protected long collectNow(long amountCents) { return amountCents; }
 }
